@@ -6,7 +6,7 @@
   "addOns": {
     "common": {
       "name": "Gumroad Customer Checker",
-      "logoUrl": "https://www.gstatic.com/images/branding/product/1x/apps_script_64dp.png",
+      "logoUrl": "https://i.ibb.co/W4QpkNmP/gumroad-icon.png",
       "useLocaleFromApp": true,
       "homepageTrigger": {
         "runFunction": "getHomeCard",

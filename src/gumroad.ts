@@ -1,15 +1,24 @@
-// UPDATE YOUR TOKEN HERE IN THE SCRIPT EDITOR
-const GUMROAD_ACCESS_TOKEN = "YOUR_TOKEN_HERE";
+/**
+ * Run this function manually once in the Apps Script Editor 
+ * to securely save your Gumroad Access Token.
+ */
+function setGumroadToken() {
+  const token = "PASTE_YOUR_TOKEN_HERE";
+  PropertiesService.getUserProperties().setProperty("GUMROAD_ACCESS_TOKEN", token);
+  console.log("Token saved successfully.");
+}
 
 const Gumroad = {
   API_BASE: "https://api.gumroad.com/v2",
 
   getSalesByEmail: function(email) {
-    if (!GUMROAD_ACCESS_TOKEN || GUMROAD_ACCESS_TOKEN === "YOUR_TOKEN_HERE") {
-      throw new Error("Gumroad Access Token not configured. Please update GUMROAD_ACCESS_TOKEN in gumroad.gs");
+    const accessToken = PropertiesService.getUserProperties().getProperty("GUMROAD_ACCESS_TOKEN");
+    
+    if (!accessToken) {
+      throw new Error("Gumroad Access Token not found. Please run setGumroadToken() in the Apps Script editor.");
     }
 
-    const url = this.API_BASE + "/sales?access_token=" + GUMROAD_ACCESS_TOKEN + "&email=" + encodeURIComponent(email);
+    const url = this.API_BASE + "/sales?access_token=" + accessToken + "&email=" + encodeURIComponent(email);
     const options = {
       method: "get",
       muteHttpExceptions: true,
