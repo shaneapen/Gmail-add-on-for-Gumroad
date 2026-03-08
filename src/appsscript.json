@@ -1,0 +1,34 @@
+{
+  "timeZone": "GMT",
+  "dependencies": {},
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "addOns": {
+    "common": {
+      "name": "Gumroad Customer Checker",
+      "logoUrl": "https://www.gstatic.com/images/branding/product/1x/apps_script_64dp.png",
+      "useLocaleFromApp": true,
+      "homepageTrigger": {
+        "runFunction": "getHomeCard",
+        "enabled": true
+      }
+    },
+    "gmail": {
+      "contextualTriggers": [
+        {
+          "unconditional": {},
+          "onTriggerFunction": "getContextualAddOn"
+        }
+      ]
+    }
+  },
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/gmail.addons.execute",
+    "https://www.googleapis.com/auth/gmail.readonly",
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/script.locale"
+  ],
+  "urlFetchWhitelist": [
+    "https://api.gumroad.com/"
+  ]
+}
